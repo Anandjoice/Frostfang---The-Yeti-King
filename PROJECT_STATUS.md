@@ -590,6 +590,14 @@ GameMenu, GameOver, GameStart, HowToPlay and ScreenFade (last) - the Designer re
     same 23:00 night + Light_9 as PC; MOBILE_SKY_TIME removed.
   Known phone limits (sdk docs): the client may show the real avatar while a VirtualCamera is active (cinematic,
   VICTORY / GAME OVER shots) and ignores `fov`; custom fonts fall back. Not tested on a phone.
+- 2026-11-30 bug check (owner: "check if any bugs are there"), code review of the flow, cinematic, endings,
+  camera, shake, shadows, hero, phone setup and HUD. Fixed:
+  - Skipping the intro (cinematic or text story) called cancelAllTimers(), which also killed the timers that hide
+    effects (vfx.ts duration, fx.ts pools): a ground crack, snow burst, roar wave, ice chips or pop-up text on screen
+    at the skip stayed frozen in the arena. skipStory now also calls clearAllFx() + hideAllVfx() (as resetAll does).
+  - "+25% HEALTH" after a Squeak chase popped up at PLAYER_START instead of over the hero.
+  Reviewed, no change: victory / game-over cameras, Squeak game over, rebuild timers, BossHud visibility, shadows'
+  visibility sync, follow camera hand-offs, phone buttons, tutorial timeout.
 - 2026-11-30 (owner: "on mobile the walk / run animations flicker"; "BossHud should show along with the bars"):
   - hero.ts speed: it divided the distance moved by at most 0.2 s, so with slower position updates (phones) a
     normal 11 m/s run read above the 13.5 m/s sprint threshold -> Run / Chase_Run flicker. Now distance / real

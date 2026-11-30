@@ -207,6 +207,10 @@ function skipStory() {
   stopVoices() // a skipped cinematic line stops at once
   bossHudUi.visible = true // the action bar comes back (hidden during the cinematic)
   cancelAllTimers()
+  // effects hide themselves with timers, and those were just cancelled: without this, a ground crack, snow burst,
+  // roar wave, ice chips or a pop-up text that was on screen at the skip stayed frozen in the arena all game
+  clearAllFx()
+  hideAllVfx()
   clearHudMessages()
   setBossScale(C.BOSS_SCALE) // a skip mid-rise would leave him shrunk (riseFromGround's timer is cancelled)
   setHeroAim(undefined)
@@ -309,7 +313,7 @@ function onRatEscaped() {
   const round = game.ratRound
   game.phase = Phase.Rebuild
   game.hp = Math.min(C.MAX_HP, game.hp + C.RAT_ESCAPE_HEAL)
-  popText(Vector3.add(C.PLAYER_START, Vector3.create(0, 2, 0)), `+${C.RAT_ESCAPE_HEAL}% HEALTH`, ORANGE)
+  popText(Vector3.add(playerPos(), Vector3.create(0, 2.4, 0)), `+${C.RAT_ESCAPE_HEAL}% HEALTH`, ORANGE) // over the hero (was the start spot)
   playSfx('heal')
   showTip(round === 1 ? 'Squeak: Nyeh-heh! You will never catch me!' : 'Squeak: Too slow! Back to my suit!', 2.5)
   after(2.5, () => {
