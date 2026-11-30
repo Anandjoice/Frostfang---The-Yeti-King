@@ -129,15 +129,21 @@ export function isBossVisible(): boolean {
 // RISE_HIDE seconds later, when the clip already has him below the floor.
 const RISE_HIDE = 0.2
 let riseToken = 0
-export function riseFromGround(seconds: number) {
+export function riseFromGround(seconds: number, shake = true) {
   const token = ++riseToken
   Transform.getMutable(bossBody).scale = Vector3.create(0.001, 0.001, 0.001)
   setBossVisible(true)
   playAnim('rise', seconds)
   after(RISE_HIDE, () => token === riseToken && applyScale())
   // the ground shakes while he climbs out (owner: also when he comes back after Squeak). Follow camera only;
-  // the cinematic shakes its own camera.
-  groundShake(pos, 0.45, 1.3)
+  // the cinematic shakes its own camera. No shake when he rises on the GAME OVER screen (owner).
+  if (shake) groundShake(pos, 0.45, 1.3)
+}
+
+// Puts him at a spot on the platform (game over after a Squeak chase: he rises where Squeak dived).
+export function placeBoss(p: Vector3) {
+  pos = clampToArena(Vector3.create(p.x, C.FLOOR_Y, p.z))
+  writeTransform()
 }
 
 // Attack timers (wind-up -> impact) are scheduled with later(): when a phase is cleared they are all

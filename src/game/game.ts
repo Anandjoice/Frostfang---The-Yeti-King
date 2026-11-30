@@ -33,6 +33,7 @@ import {
   playAnim,
   refreshCrystals,
   resetBoss,
+  placeBoss,
   riseFromGround,
   setBossScale,
   setBossVisible,
@@ -45,7 +46,7 @@ import { playSfx, playVoice, setMusic, setupAudio, stopVoices } from './audio'
 import { heroAction, heroHold, heroReset, refreshAvatarHiding, setHeroAim, setHeroVisible, setupHero } from './hero'
 import { clearHudMessages, showBanner, showTip } from './hud'
 import { movePlayerToMenuSpot, movePlayerToStart, playerEvents, resetPlayer, setupPlayer } from './player'
-import { hideRat, ratFace, ratGloat, ratPosition, setupRat, startRatChase } from './rat'
+import { hideRat, ratDiveAway, ratPosition, setupRat, startRatChase } from './rat'
 import { Phase, after, cancelAllTimers, game, isFighting, now, playerPos } from './state'
 import { playCinematic, stopCinematic } from './cinematic'
 import { groundShake } from './shake'
@@ -186,7 +187,7 @@ function startIntro() {
   const story = (at: number, fn: () => void) => after(at, () => game.phase === Phase.Intro && fn())
   story(0.5, () => {
     showBanner("NEW YEAR'S EVE - 11:55 PM", 3.5)
-    showTip('Ember: 5 minutes to midnight... the world waits for the New Year! (Space: skip)', 5)
+    showTip('Ember: 5 minutes to midnight... the world waits for the New Year!', 5)
   })
   story(5.5, () => showTip('Ember: But deep under the ice, someone does NOT want it to come...', 3.5))
   story(9, () => riseFromGround(3.05)) // he comes up out of the ice
@@ -202,6 +203,7 @@ function startIntro() {
 }
 
 // skipping the story: yeti straight up, then the normal countdown
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function skipStory() {
   stopCinematic()
   stopVoices() // a skipped cinematic line stops at once
@@ -447,15 +449,28 @@ function endFight(ending: Ending) {
     hideAllVfx()
     setMusic(undefined)
     playSfx('gameOver')
-    const lostToRat = ratGloat()
-    // owner: lost to Squeak -> GAME OVER panel in the MIDDLE (Squeak shown left of it); lost to the yeti ->
-    // panel on the right with the yeti beside it
-    overUi.panelAlign = lostToRat ? 'center' : 'flex-end'
-    overUi.panelPadRight = lostToRat ? 0 : 120
+    const stillLost = () => game.phase === Phase.Defeat || game.phase === Phase.Timeout
+    // GAME OVER panel on the right, the yeti beside it on the left - also when Squeak won (see below)
+    overUi.panelAlign = 'flex-end'
+    overUi.panelPadRight = 120
+    const lostToRat = ratDiveAway()
     if (lostToRat) {
-      // lost during a Squeak chase: Squeak stops and laughs at the camera (the yeti suit is gone)
-      const camPos = startEndShot(ratPosition(), C.RAT_END_CAM_DISTANCE, C.RAT_END_CAM_HEIGHT, C.RAT_END_CAM_LOOK_HEIGHT, C.RAT_END_CAM_SIDE)
-      ratFace(camPos)
+      // owner 2026-11-30: lost during a Squeak chase -> Squeak dives into the ground, then the Yeti rises out of
+      // that same spot (no screen shake) and gloats like any other game over. The camera is already on the spot,
+      // so the dive is seen first.
+      setBossVisible(false)
+      placeBoss(ratPosition())
+      const s = bossScale()
+      setGloatTarget(startEndShot(bossPosition(), s * C.END_CAM_DISTANCE, s * C.END_CAM_HEIGHT, s * C.END_CAM_LOOK_HEIGHT, s * C.END_CAM_SIDE))
+      const RISE_AT = 1.0 // after Squeak has gone under
+      after(RISE_AT, () => stillLost() && riseFromGround(3.05, false))
+      after(RISE_AT + C.ROAR_AT_RISE, () => stillLost() && playSfx('yetiRoar'))
+      after(RISE_AT + 3.05, () => {
+        if (!stillLost()) return
+        celebrate()
+        playVoice('voYeti3', 2.1) // "Stay... frozen."
+        showTip('Frostfang: Stay... frozen.', 2.2)
+      })
     } else {
       // lost during a rebuild before the suit is back: bring him up so there is someone to gloat
       if (!isBossVisible()) setBossVisible(true)
@@ -474,7 +489,8 @@ function endFight(ending: Ending) {
       heroHold('Defeat') // owner: Frozen_Shiver is not used
     }
     after(1.6, () => (game.phase === Phase.Defeat || game.phase === Phase.Timeout) && setHeroVisible(false))
-    after(2.5, () => showResults(ending))
+    // the panel waits for the Yeti to finish rising when Squeak won (dive 1 s + rise 3 s + his line)
+    after(lostToRat ? 6.5 : 2.5, () => showResults(ending))
   }
 }
 
@@ -721,14 +737,8 @@ engine.addSystem((dt: number) => {
     }
   }
 
-  // skip the story with any action key
-  if (game.phase === Phase.Intro && now() - introStartedAt > 0.5) {
-    const skip =
-      inputSystem.isTriggered(InputAction.IA_PRIMARY, PointerEventType.PET_DOWN) ||
-      inputSystem.isTriggered(InputAction.IA_SECONDARY, PointerEventType.PET_DOWN) ||
-      inputSystem.isTriggered(InputAction.IA_JUMP, PointerEventType.PET_DOWN)
-    if (skip) skipStory()
-  }
+  // (owner 2026-11-30: the intro can no longer be skipped - the skip keys were removed. skipStory() is kept,
+  // unused, in case it comes back.)
 
   // tension cues: heartbeat at low health, clock ticks in the last 30 s
   if (isFighting()) {

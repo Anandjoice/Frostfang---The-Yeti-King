@@ -17,7 +17,7 @@ export const VICTORY_CAM_HEIGHT = 1.6 // m above the floor, about the hero's che
 export const VICTORY_CAM_SIDE = 0.55 // (owner: hero right beside the VICTORY panel, not at the screen edge; was 1.7) m the camera looks to the hero's right, so the hero sits on the left of the screen
 export const STORY_TIME = 25 // story intro (first play) before the 3-2-1 countdown
 // TEST (owner 2026-11-30): the text story is replaced by a 30 s camera cinematic (src/game/cinematic.ts):
-// the Yeti rises and roars, punches the ice, the hero answers with fire. Skippable with Space / E / F.
+// the Yeti rises and roars, punches the ice, the hero answers with fire. Not skippable (owner).
 // The 5:00 clock does not run during it. Set to false to go back to the text story.
 export const CINEMATIC_INTRO = true
 export const FADE_TIME = 1 // START GAME: seconds to fade to black, and again to fade back in

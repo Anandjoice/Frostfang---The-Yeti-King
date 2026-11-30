@@ -181,7 +181,7 @@ export function playCinematic(stillOn: () => boolean, onDone: () => void) {
   beat(0.3, () => showBanner("NEW YEAR'S EVE - 11:55 PM", 3.5))
   beat(0.4, () => {
     playVoice('voEmber1', 4.1)
-    showTip('Ember: Five minutes to midnight... the New Year is almost here! (Space: skip)', 4.2)
+    showTip('Ember: Five minutes to midnight... the New Year is almost here!', 4.2)
   })
   // ---- 4-8: the hero, then the ice cracks ----
   beat(5.0, () => {

@@ -590,6 +590,15 @@ GameMenu, GameOver, GameStart, HowToPlay and ScreenFade (last) - the Designer re
     same 23:00 night + Light_9 as PC; MOBILE_SKY_TIME removed.
   Known phone limits (sdk docs): the client may show the real avatar while a VirtualCamera is active (cinematic,
   VICTORY / GAME OVER shots) and ignores `fov`; custom fonts fall back. Not tested on a phone.
+- 2026-11-30 (owner: "remove skip"): the intro (cinematic and text story) can no longer be skipped - the Space / E /
+  F skip check in the game.ts main loop is gone, and "(Space: skip)" removed from the first Ember line in both.
+  skipStory() is kept but unused.
+- 2026-11-30 (owner): NEW lost-to-Squeak game over (replaces the "panel centred, Squeak laughing" version):
+  rat.ts ratDiveAway() - Squeak plays 'dive', snow burst + chips at 0.35 s, gone at 0.9 s; boss.ts placeBoss(p)
+  puts the Yeti on Squeak's spot (hidden) and the yeti end shot frames that spot (so the dive is seen first);
+  at 1.0 s riseFromGround(3.05, shake = false) - NO screen shake (owner) - roar at the jaw, then celebrate() +
+  "Stay... frozen". GAME OVER panel always on the right with the yeti on the left; it appears at 6.5 s for a
+  Squeak loss (2.5 s otherwise). ratGloat / ratFace / RAT_END_CAM_* are no longer used.
 - 2026-11-30 bug check (owner: "check if any bugs are there"), code review of the flow, cinematic, endings,
   camera, shake, shadows, hero, phone setup and HUD. Fixed:
   - Skipping the intro (cinematic or text story) called cancelAllTimers(), which also killed the timers that hide

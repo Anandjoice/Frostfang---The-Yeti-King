@@ -257,6 +257,29 @@ export function ratGloat(): boolean {
   return true
 }
 
+// Game over during a chase (owner 2026-11-30): Squeak dives into the ground and is gone; the Yeti then rises out
+// of the same spot to gloat (game.ts endFight). Returns false if Squeak isn't on stage.
+export function ratDiveAway(): boolean {
+  if (!shown) return false
+  active = false
+  token++ // cancels a running escape / taunt
+  const t = token
+  anim('dive')
+  playSfx('squeakLaugh')
+  after(0.35, () => {
+    if (t !== token) return
+    playVfx('snow_burst', Vector3.create(pos.x, C.FLOOR_Y, pos.z), { scale: 6, duration: 1 })
+    shatter(Vector3.add(pos, Vector3.create(0, 0.3, 0)), WHITE, 8)
+  })
+  after(0.9, () => {
+    if (t !== token) return
+    active = false
+    shown = false
+    hide(rat, true)
+  })
+  return true
+}
+
 export function ratFace(p: Vector3) {
   if (shown) place(pos, p)
 }
