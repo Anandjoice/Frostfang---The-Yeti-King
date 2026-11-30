@@ -1,0 +1,163 @@
+{
+  "ecs7": true,
+  "runtimeVersion": "7",
+  "display": {
+    "title": "FROSTFANG - The Yeti King",
+    "description": "FROSTFANG is a 5-minute boss fight on a frozen mountain peak. Frostfang the Yeti King rises from the ice to stop the New Year. Break his crystals across four phases, chase down a sneaky rat named Squeak, and dodge stomps, icicle rain and belly slides. Parry with E, throw fireballs with F, and unleash a Power Hit when your meter is full. Beat him before the clock strikes midnight!",
+    "favicon": "favicon_asset",
+    "navmapThumbnail": "assets/Images/e7e0a130-4dba-4f06-b9b0-9085db54e2ee.png"
+  },
+  "owner": "",
+  "contact": {
+    "name": "Anandjoice",
+    "email": ""
+  },
+  "main": "bin/index.js",
+  "tags": [
+    "game"
+  ],
+  "scene": {
+    "base": "0,0",
+    "parcels": [
+      "0,9",
+      "1,9",
+      "2,9",
+      "3,9",
+      "4,9",
+      "5,9",
+      "6,9",
+      "7,9",
+      "8,9",
+      "9,9",
+      "0,8",
+      "1,8",
+      "2,8",
+      "3,8",
+      "4,8",
+      "5,8",
+      "6,8",
+      "7,8",
+      "8,8",
+      "9,8",
+      "0,7",
+      "1,7",
+      "2,7",
+      "3,7",
+      "4,7",
+      "5,7",
+      "6,7",
+      "7,7",
+      "8,7",
+      "9,7",
+      "0,6",
+      "1,6",
+      "2,6",
+      "3,6",
+      "4,6",
+      "5,6",
+      "6,6",
+      "7,6",
+      "8,6",
+      "9,6",
+      "0,5",
+      "1,5",
+      "2,5",
+      "3,5",
+      "4,5",
+      "5,5",
+      "6,5",
+      "7,5",
+      "8,5",
+      "9,5",
+      "0,4",
+      "1,4",
+      "2,4",
+      "3,4",
+      "4,4",
+      "5,4",
+      "6,4",
+      "7,4",
+      "8,4",
+      "9,4",
+      "0,3",
+      "1,3",
+      "2,3",
+      "3,3",
+      "4,3",
+      "5,3",
+      "6,3",
+      "7,3",
+      "8,3",
+      "9,3",
+      "0,2",
+      "1,2",
+      "2,2",
+      "3,2",
+      "4,2",
+      "5,2",
+      "6,2",
+      "7,2",
+      "8,2",
+      "9,2",
+      "0,1",
+      "1,1",
+      "2,1",
+      "3,1",
+      "4,1",
+      "5,1",
+      "6,1",
+      "7,1",
+      "8,1",
+      "9,1",
+      "0,0",
+      "1,0",
+      "2,0",
+      "3,0",
+      "4,0",
+      "5,0",
+      "6,0",
+      "7,0",
+      "8,0",
+      "9,0"
+    ]
+  },
+  "spawnPoints": [
+    {
+      "name": "SpawnArea1",
+      "default": true,
+      "position": {
+        "x": [
+          80.37000274658203,
+          83.37000274658203
+        ],
+        "y": [
+          0.44999998807907104,
+          0.44999998807907104
+        ],
+        "z": [
+          53.369998931884766,
+          56.369998931884766
+        ]
+      },
+      "cameraTarget": {
+        "x": 8,
+        "y": 1.9900000095367432,
+        "z": 8
+      }
+    }
+  ],
+  "requiredPermissions": [
+    "ALLOW_TO_TRIGGER_AVATAR_EMOTE",
+    "ALLOW_TO_MOVE_PLAYER_INSIDE_SCENE"
+  ],
+  "featureToggles": {},
+  "landscapeTerrain": false,
+  "skyboxConfig": {
+    "fixedTime": 82800,
+    "transitionMode": 0
+  },
+  "rating": "A",
+  "worldConfiguration": {
+    "name": "frostfang.dcl.eth"
+  }
+}
