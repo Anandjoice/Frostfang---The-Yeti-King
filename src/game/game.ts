@@ -232,6 +232,8 @@ function freezePlayer(frozen: boolean) {
 function startCountdown() {
   freezePlayer(true)
   game.phase = Phase.Countdown
+  // (no clock reset here - owner: the 5:00 starts at START GAME, so the first play reaches the 3-2-1 at ~4:30
+  // after the trailer; RETRY / REPLAY reset it in resetAll and start at 5:00)
   setMusic('fight')
   movePlayerToStart()
   menu.countdownVisible = true
@@ -720,7 +722,7 @@ engine.addSystem((dt: number) => {
         menu.startVisible = false
         menu.howToVisible = false
         resetPlayer()
-        game.time = 0 // owner: the 5:00 clock starts right after START GAME (story + 3-2-1 included)
+        game.time = 0 // owner: the 5:00 clock starts right after START GAME and runs through the trailer
         setHeroVisible(true)
         setBossVisible(true)
         game.introSeen ? startCountdown() : startIntro()
@@ -759,8 +761,8 @@ engine.addSystem((dt: number) => {
   }
   // the clock to midnight runs from START GAME / RETRY (owner): story, 3-2-1, every fight phase, the rat
   // chase and the rebuild
-  // (TEST cinematic intro: the clock waits until the cinematic is over)
-  const introClock = game.phase === Phase.Intro && !C.CINEMATIC_INTRO
+  // the clock runs during the trailer / story too (owner): first play reaches the 3-2-1 at ~4:30
+  const introClock = game.phase === Phase.Intro
   if (isFighting() || game.phase === Phase.Rebuild || introClock || game.phase === Phase.Countdown) {
     game.time += dt
     game.phaseTime += dt

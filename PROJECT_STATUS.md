@@ -590,6 +590,11 @@ GameMenu, GameOver, GameStart, HowToPlay and ScreenFade (last) - the Designer re
     same 23:00 night + Light_9 as PC; MOBILE_SKY_TIME removed.
   Known phone limits (sdk docs): the client may show the real avatar while a VirtualCamera is active (cinematic,
   VICTORY / GAME OVER shots) and ignores `fov`; custom fonts fall back. Not tested on a phone.
+- 2026-11-30 (owner, clarified): the 5:00 clock starts at START GAME and RUNS through the trailer (cinematic or
+  text story), so the first play reaches the 3-2-1 at ~4:29 (trailer 31.5 s); RETRY / REPLAY have no trailer and
+  start at 5:00 (reset in resetAll). game.ts: introClock = phase Intro (no longer paused for the cinematic); no
+  reset in startCountdown. The timer box stays hidden during the cinematic. (A first attempt reset the clock at
+  every 3-2-1 - reverted.)
 - 2026-11-30 (owner: "after publishing the UI PNGs didn't load, opening again they did"): the Explorer downloads
   a UI image the first time it is shown; uncached on a first visit, large images arrived after the panels.
   - Oversized UI images shrunk (sound-design/resize-png.ps1, Windows WPF scaling; originals in
