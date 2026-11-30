@@ -6,6 +6,7 @@ import { Vector3 } from '@dcl/sdk/math'
 // - assets/Audio/*.mp3: free clips from the official Decentraland Creator Hub library.
 // - assets/Audio/sfx/*.ogg: built by sound-design/build-sfx.js from CC0 Freesound recordings
 //   (credits: sound-design/src/freesound/sources.json and design/audio-sources.md).
+// - assets/Audio/voice/vo_*.mp3: character voices / dialogue, generated with ElevenLabs (not Freesound).
 
 // ---------- one-shot sound effects ----------
 // voices = how many can overlap; gap = minimum seconds between two plays (stops spam when an

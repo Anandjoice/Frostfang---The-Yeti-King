@@ -9,6 +9,26 @@ unleash a Power Hit when your meter is full. Beat him before the clock strikes m
 
 **Play in Decentraland:** _link coming soon_
 
+## The goal of the fight
+
+Break Frostfang before the clock strikes midnight. You have **5:00**.
+
+1. **Phase 1: the fists.** Smash the two ice crystals on his fists.
+2. **Squeak!** His suit bursts open and out tumbles a rat. Chase Squeak and hit him 3 times before he escapes
+   (you get 25% health back), then the Yeti rebuilds himself bigger.
+3. **Phase 2: Mega Frostfang.** Get behind him and break the three crystals on his back.
+4. **Squeak again!** Faster this time: 4 hits, 20 seconds, two snowballs at a time.
+5. **Phase 3: the heart.** The even bigger Yeti guards his heart crystal. Parry his Belly Slide to crack it open
+   for full damage.
+6. **Phase 4: the last stand.** His chest is cracked and glowing. Hit it while he throws every attack at you,
+   faster than ever.
+
+**Win:** break his chest. Midnight strikes, fireworks, Happy New Year!
+**Lose:** your health runs out (every hit takes 25%) or the clock reaches midnight first.
+
+Tips: red on the ice means an attack is coming, so move. Tap shield just before a hit to parry, jump over
+shockwave rings, and save your Power Hit for when he is open.
+
 ## Controls
 
 **PC**
@@ -52,7 +72,8 @@ npm run start
 - Game design, 3D models & UI art: Anandjoice
 - Built with the Decentraland SDK 7 and the Creator Hub
 - Music & some sound effects: Decentraland Creator Hub audio library
-- Sound effects: built from CC0 recordings on [Freesound.org](https://freesound.org) (see `design/audio-sources.md`)
+- Character voices / dialogue (Ember, Frostfang, the hero, Squeak): generated with [ElevenLabs](https://elevenlabs.io)
+- Sound effects (not the voices): built from CC0 recordings on [Freesound.org](https://freesound.org) (see `design/audio-sources.md`)
 - Fonts: Luckiest Guy, Fredoka One, Bungee, Nunito (Google Fonts, SIL Open Font License)
 - Code written with the help of an AI assistant (Claude)
 

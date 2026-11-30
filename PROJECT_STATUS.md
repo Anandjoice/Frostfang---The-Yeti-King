@@ -658,4 +658,6 @@ GameMenu, GameOver, GameStart, HowToPlay and ScreenFade (last) - the Designer re
   `npm run build`.
 - The owner writes short messages, tests in Creator Hub Play, and sends screenshots. Keep replies plain
   and concrete; ask before big design changes.
-- This folder is not a git repository. Back it up (zip the BOSSFIGHT folder) before big changes.
+- Since 2026-11-30 this folder IS a git repository, pushed to https://github.com/Anandjoice/Frostfang---The-Yeti-King
+  (public, MIT license, branch main). .gitignore leaves out node_modules, bin, the AI-assistant folders (agent,
+  .agents, .claude, .cursor, dclcontext), sound-design/tmp and *.bak* files. Commit / push only when the owner asks.

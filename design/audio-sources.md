@@ -2,6 +2,12 @@
 
 All game sounds are free to use. No credit is required for any of them (courtesy credits below).
 
+## Character voices / dialogue (assets/Audio/voice/vo_*.mp3)
+
+Generated with ElevenLabs (https://elevenlabs.io) by the game's author: Ember, Frostfang, the hero and Squeak
+(9 lines: the cinematic intro, "Now I am even bigger", "Stay... frozen", "Happy New Year", Squeak's taunt).
+Not from Freesound.
+
 ## Decentraland Creator Hub library (assets/Audio/*.mp3)
 
 ambient_1, sci-fi_adventure_1, sci-fi_adventure_2, upbeat_1, dance_club_1, fireworkexplode, fireworklaunch, bell, explosion, wingame, gameover, heal, button-sound, spikes, spawn - from builder-items.decentraland.org (official asset packs, free for Decentraland scenes).
