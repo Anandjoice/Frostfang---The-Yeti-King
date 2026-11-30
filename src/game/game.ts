@@ -51,6 +51,7 @@ import { Phase, after, cancelAllTimers, game, isFighting, now, playerPos } from 
 import { playCinematic, stopCinematic } from './cinematic'
 import { groundShake } from './shake'
 import './mobile' // phone setup: UI scale, touch-button icons, How To Play texts
+import { setupUiPreload } from './preload-ui'
 import { addCharacterShadow, addHeroShadow } from './shadows'
 import { bossBodyEntity } from './boss'
 import { ratEntity } from './rat'
@@ -64,6 +65,7 @@ let fireworks: Entity[] = []
 let introStartedAt = 0
 
 export function setupGame() {
+  setupUiPreload() // start downloading every UI image now, during the black load screen
   setupAudio()
   setupVfx()
   setupFx()

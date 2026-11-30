@@ -21,7 +21,7 @@ export const STORY_TIME = 25 // story intro (first play) before the 3-2-1 countd
 // The 5:00 clock does not run during it. Set to false to go back to the text story.
 export const CINEMATIC_INTRO = true
 export const FADE_TIME = 1 // START GAME: seconds to fade to black, and again to fade back in
-export const LOAD_BLACK_TIME = 3 // scene load: screen stays black this long, then fades in (FADE_TIME) to the menu
+export const LOAD_BLACK_TIME = 4 // scene load: screen stays black this long, then fades in (FADE_TIME) to the menu (3 -> 4 s: UI images get time to download, preload-ui.ts)
 // start menu: fixed camera over the empty arena (looking north across the platform)
 export const MENU_CAM_POS = Vector3.create(80.25, FLOOR_Y + 9, 36)
 export const MENU_CAM_LOOK = Vector3.create(80.25, FLOOR_Y + 3, 90)

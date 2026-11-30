@@ -590,6 +590,15 @@ GameMenu, GameOver, GameStart, HowToPlay and ScreenFade (last) - the Designer re
     same 23:00 night + Light_9 as PC; MOBILE_SKY_TIME removed.
   Known phone limits (sdk docs): the client may show the real avatar while a VirtualCamera is active (cinematic,
   VICTORY / GAME OVER shots) and ignores `fov`; custom fonts fall back. Not tested on a phone.
+- 2026-11-30 (owner: "after publishing the UI PNGs didn't load, opening again they did"): the Explorer downloads
+  a UI image the first time it is shown; uncached on a first visit, large images arrived after the panels.
+  - Oversized UI images shrunk (sound-design/resize-png.ps1, Windows WPF scaling; originals in
+    sound-design/image-originals): Shield / Fireball / Smash / Jump 520 wide (were up to 2115), timer_frame 600,
+    power_frame 1600, phone buttons 256. UI images 8.3 MB -> 4.8 MB.
+  - src/game/preload-ui.ts (+ generated src/game/ui-images.ts, 41 images): an extra addUiRenderer draws every UI
+    image once as a 1 x 1 px, 1% alpha box at the top-left from scene start, so all download during the black
+    load screen. LOAD_BLACK_TIME 3 -> 4 s. Regenerate ui-images.ts when UI images are added.
+  Not verified on a fresh (uncached) visit.
 - 2026-11-30 (owner: "remove skip"): the intro (cinematic and text story) can no longer be skipped - the Space / E /
   F skip check in the game.ts main loop is gone, and "(Space: skip)" removed from the first Ember line in both.
   skipStory() is kept but unused.
